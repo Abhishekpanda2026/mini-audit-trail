@@ -1,0 +1,105 @@
+/* Reddish Black Theme */
+* { 
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #1a0000; /* deep reddish black */
+  color: #ffeaea;      /* soft light red */
+}
+
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 16px;
+}
+
+/* Cards */
+.editor-card, 
+.history-card {
+  background: #2b0000;            /* dark red-black */
+  padding: 16px;
+  border-radius: 16px;
+  margin-bottom: 20px;
+  border: 1px solid #4d0000;      /* dark red border */
+  box-shadow: 0 6px 20px rgba(255, 0, 0, 0.15);
+}
+
+/* Textarea */
+textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  background: #1a0000;
+  border: 1px solid #660000;
+  color: #ffeaea;
+  resize: vertical;
+}
+
+textarea:focus {
+  border-color: #cc4444;
+  outline: none;
+}
+
+/* Button */
+button {
+  margin-top: 10px;
+  padding: 10px 16px;
+  background: #cc3333;     /* red button */
+  color: #1a0000;
+  font-weight: bold;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+}
+
+/* Version List */
+.versions {
+  list-style: none;
+  padding: 0;
+}
+
+.version-item {
+  background: #1a0000;
+  border: 1px solid #4d0000;
+  padding: 12px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+/* Rows */
+.row {
+  display: flex;
+  justify-content: space-between;
+  margin: 6px 0;
+}
+
+/* Chips */
+.chip {
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.chip.added {
+  background: #4d1a1a;
+  color: #ffcccc;
+}
+
+.chip.removed {
+  background: #660000;
+  color: #ffd6d6;
+}
+
+/* Word lines */
+.word-line {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #ffb3b3;
+}

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mini Audit Trail Generator</title>
+    <link rel="stylesheet" href="/style.css" />
+
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <script>
+      const { useState, useEffect } = React;
+
+      function App() {
+        const [text, setText] = useState("");
+        const [versions, setVersions] = useState([]);
+        const [saving, setSaving] = useState(false);
+
+        async function loadVersions() {
+          const res = await fetch("/versions");
+          const data = await res.json();
+          setVersions(data);
+        }
+
+        useEffect(() => { loadVersions(); }, []);
+
+        async function saveVersion() {
+          setSaving(true);
+          await fetch("/saveVersion", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text })
+          });
+          await loadVersions();
+          setSaving(false);
+        }
+
+        return React.createElement(
+          "div",
+          { className: "container" },
+
+          React.createElement("h1", null, "Mini Audit Trail Generator"),
+
+          React.createElement("div", { className: "editor-card" },
+            React.createElement("label", null, "Content Editor"),
+            React.createElement("textarea", {
+              rows: 10,
+              value: text,
+              onChange: (e) => setText(e.target.value)
+            }),
+            React.createElement("button", { onClick: saveVersion, disabled: saving },
+              saving ? "Saving..." : "Save Version"
+            )
+          ),
+
+          React.createElement("div", { className: "history-card" },
+            React.createElement("h2", null, "Version History"),
+
+            versions.length === 0
+              ? React.createElement("p", { className: "muted" }, "No versions yet")
+              : React.createElement("ul", { className: "versions" },
+                  versions.map(v =>
+                    React.createElement("li", { key: v.id, className: "version-item" },
+                      React.createElement("div", { className: "row" },
+                        React.createElement("strong", null, v.timestamp),
+                        React.createElement("span", { className: "id" }, "#" + v.id.slice(0, 8))
+                      ),
+                      React.createElement("div", { className: "row" },
+                        "Old length: " + v.oldLength,
+                        "New length: " + v.newLength
+                      ),
+                      React.createElement("div", { className: "row" },
+                        React.createElement("div", { className: "chip added" }, "+ " + v.addedWords.length + " added"),
+                        React.createElement("div", { className: "chip removed" }, "- " + v.removedWords.length + " removed")
+                      ),
+                      v.addedWords.length > 0 &&
+                        React.createElement("div", { className: "word-line added" }, v.addedWords.join(", ")),
+                      v.removedWords.length > 0 &&
+                        React.createElement("div", { className: "word-line removed" }, v.removedWords.join(", "))
+                    )
+                  )
+                )
+          )
+        );
+      }
+
+      ReactDOM.createRoot(document.getElementById("root"))
+        .render(React.createElement(App));
+    </script>
+  </body>
+</html>
